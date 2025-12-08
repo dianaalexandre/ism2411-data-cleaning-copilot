@@ -1,10 +1,16 @@
 import pandas as pd
 # Load the raw dataset
 raw_data = 'data/raw/sales_data_raw.csv'
-# Start cleaning process
-data = pd.read_csv(raw_data)
-# Standardize column names
-data.columns = [col.strip().lower().replace(' ', '_') for col in data.columns]
+# Define a function to load csv into data frame
+def load_data(file_path: str):
+    # Load csv file into a pandas dataframe 
+    return pd.read_csv(file_path)
+data = load_data(raw_data)
+# Standardize column names to lowercase and strip spaces
+def clean_column_names(df):
+    df.columns = [col.strip().lower().replace(' ', '_') for col in df.columns]
+    return df
+data = clean_column_names(data)
 # strip whitespace from product names and categories
 data['prodname'] = data['prodname'].str.strip()
 data['category'] = data['category'].str.strip()
