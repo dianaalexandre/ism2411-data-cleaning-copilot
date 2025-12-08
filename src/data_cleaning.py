@@ -23,3 +23,14 @@ data = data[(data['price'] >= 0) & (data['qty'] >= 0)]
 #write cleaned data to a new CSV file
 data.to_csv('data/processed/sales_data_clean.csv', index=False)
 print("Data cleaning complete. Cleaned data saved to 'data/processed/sales_data_clean.csv'.")
+
+# Run + Test Script
+if __name__ == "__main__":
+    raw_path = "data/raw/sales_data_raw.csv"
+    cleaned_path = "data/processed/sales_data_clean.csv"
+
+    df_raw = load_data(raw_path)
+    df_clean = clean_column_names(df_raw)
+    df_clean.to_csv(cleaned_path, index=False)
+    print("Cleaning complete. First few rows:")
+    print(df_clean.head())
